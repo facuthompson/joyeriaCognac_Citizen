@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Catálogo oficial de relojes Citizen — Relojería y Joyería" />
+  <title>Citizen — Catálogo Oficial</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Outfit:wght@200;300;400;500&display=swap"
+    rel="stylesheet" />
+
+  <!-- GSAP (animaciones) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <!-- Skip link a11y -->
+  <a class="skip-link" href="#main">Ir al contenido</a>
+
+  <!-- ══════════ NAVBAR ══════════ -->
+  <header class="navbar" id="navbar" role="banner">
+    <div class="navbar__inner">
+
+      <!-- Logo -->
+      <a class="navbar__logo" href="#" onclick="showPage('hero');return false;" aria-label="Citizen — Inicio">
+        <img src="/img/logomain.png" alt="Citizen" class="navbar__logo-img">
+      </a>
+
+      <!-- Desktop gender tabs -->
+      <nav class="navbar__tabs" role="tablist" aria-label="Género">
+        <button class="nav-tab" role="tab" id="tab-man" data-gender="man" aria-selected="false"
+          onclick="switchGender('man')">
+          <svg class="tab-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"
+            aria-hidden="true">
+            <circle cx="8" cy="6" r="3.5" />
+            <path d="M8 9.5V18M5 16h6" />
+            <path d="M15 2l2.5 2.5m0-2.5L15 4.5M16.2 3.3a2.5 2.5 0 0 1-2.5 2.5" />
+          </svg>
+          Hombre
+        </button>
+        <button class="nav-tab" role="tab" id="tab-woman" data-gender="woman" aria-selected="false"
+          onclick="switchGender('woman')">
+          <svg class="tab-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"
+            aria-hidden="true">
+            <circle cx="10" cy="7" r="3.5" />
+            <path d="M10 10.5V17M7.5 14.5h5" />
+          </svg>
+          Mujer
+        </button>
+      </nav>
+
+      <!-- Desktop CTA -->
+      <div class="navbar__actions">
+        <a class="btn-contact-nav" href="#" onclick="showPage('contact');return false;" aria-label="Ir a contacto">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M20.52 3.48A11.93 11.93 0 0 0 12 0C5.37 0 0 5.37 0 12c0 2.11.55 4.16 1.6 5.97L0 24l6.22-1.57A11.93 11.93 0 0 0 12 24c6.63 0 12-5.37 12-12 0-3.2-1.25-6.21-3.48-8.52z" />
+          </svg>
+          Contacto
+        </a>
+      </div>
+
+      <!-- Hamburger -->
+      <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false"
+        onclick="toggleMobileMenu()">
+        <span class="ham-line"></span>
+        <span class="ham-line"></span>
+        <span class="ham-line"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ══════════ SUBNAV ══════════ -->
+  <div class="subnav" id="subnav" role="navigation" aria-label="Tipo de reloj" aria-hidden="true"></div>
+
+  <!-- ══════════ MOBILE MENU ══════════ -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menú" aria-hidden="true">
+    <div class="mmenu-group">
+      <button class="mmenu-gender" id="mmGenderMan" onclick="mobileToggleGender('man')">
+        <span>Hombre</span>
+        <svg class="mmenu-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.6" aria-hidden="true">
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+      </button>
+      <div class="mmenu-sub" id="mmSubMan"></div>
+    </div>
+    <div class="mmenu-group">
+      <button class="mmenu-gender" id="mmGenderWoman" onclick="mobileToggleGender('woman')">
+        <span>Mujer</span>
+        <svg class="mmenu-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.6" aria-hidden="true">
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+      </button>
+      <div class="mmenu-sub" id="mmSubWoman"></div>
+    </div>
+    <a class="mmenu-cta" href="#" onclick="showPage('contact');toggleMobileMenu();return false;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+        <path
+          d="M20.52 3.48A11.93 11.93 0 0 0 12 0C5.37 0 0 5.37 0 12c0 2.11.55 4.16 1.6 5.97L0 24l6.22-1.57A11.93 11.93 0 0 0 12 24c6.63 0 12-5.37 12-12 0-3.2-1.25-6.21-3.48-8.52z" />
+      </svg>
+      Consultar por WhatsApp
+    </a>
+  </div>
+
+  <!-- ══════════ MAIN ══════════ -->
+  <main id="main">
+
+    <!-- ── HERO ── -->
+    <div class="page active" id="page-hero">
+      <section class="hero" aria-labelledby="hero-heading">
+
+        <!-- Logo / imagen de la empresa -->
+        <div class="hero__logo-wrap">
+          <div class="hero__logo-img" id="heroLogoImg" aria-label="Logo de la empresa">
+            <!-- Si tenés un logo, reemplazá este SVG con: <img src="tu-logo.png" alt="Nombre empresa"> -->
+            <img src="/img/hero_cognac.png" alt="cognac">
+          </div>
+        </div>
+
+        <div class="hero__content">
+          <p class="hero__eyebrow">Distribuidores Oficiales · Desde 1990</p>
+          <h1 class="hero__title" id="hero-heading">
+            <span class="hero__title-line">El arte</span>
+            <span class="hero__title-line italic">eterno</span>
+            <span class="hero__title-line">del tiempo</span>
+          </h1>
+          <p class="hero__sub">Colección Citizen — Relojería &amp; Joyería</p>
+          <div class="hero__ctas">
+            <button class="btn-primary" onclick="switchGender('man')">
+              <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"
+                aria-hidden="true">
+                <circle cx="8" cy="6" r="3.5" />
+                <path d="M8 9.5V18M5 16h6" />
+                <path d="M15 2l2.5 2.5m0-2.5L15 4.5M16.2 3.3a2.5 2.5 0 0 1-2.5 2.5" />
+              </svg>
+              Colección Hombre
+            </button>
+            <button class="btn-secondary" onclick="switchGender('woman')">
+              <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"
+                aria-hidden="true">
+                <circle cx="10" cy="7" r="3.5" />
+                <path d="M10 10.5V17M7.5 14.5h5" />
+              </svg>
+              Colección Mujer
+            </button>
+          </div>
+        </div>
+
+        <div class="hero__scroll" onclick="switchGender('man')" role="button" tabindex="0" aria-label="Ver catálogo"
+          onkeydown="if(event.key==='Enter')switchGender('man')">
+          <div class="scroll-bar"></div>
+          <span>explorar</span>
+        </div>
+
+        <!-- decorative lines -->
+        <div class="hero__deco-line hero__deco-line--v1" aria-hidden="true"></div>
+        <div class="hero__deco-line hero__deco-line--v2" aria-hidden="true"></div>
+        <div class="hero__deco-circle" aria-hidden="true"></div>
+      </section>
+    </div>
+
+    <!-- ── CATALOG ── -->
+    <div class="page" id="page-catalog">
+      <div class="subnav-spacer" id="subnavSpacer" aria-hidden="true"></div>
+      <section class="section" aria-labelledby="catalog-heading">
+        <div class="section__inner">
+          <div class="section__header">
+            <span class="section__label" id="catLabel">Colección</span>
+            <h2 class="section__title" id="catalog-heading"><em id="catTitle">Relojes</em></h2>
+            <p class="section__desc" id="catDesc"></p>
+          </div>
+          <div class="catalog-grid" id="catalogGrid" role="list" aria-live="polite" aria-label="Productos"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ── CONTACT ── -->
+    <div class="page" id="page-contact">
+      <section class="contact-section" aria-labelledby="contact-heading">
+        <div class="contact__inner">
+          <span class="section__label">Estamos para ayudarte</span>
+          <h2 class="section__title" id="contact-heading">Contacto</h2>
+          <p class="section__desc">Consultá disponibilidad, precios y reservas. Respondemos a la brevedad.</p>
+          <div class="contact__cards" role="list">
+            <a class="contact-card"
+              href="https://wa.me/5493413000000?text=Hola!%20Quiero%20consultar%20sobre%20los%20relojes%20Citizen."
+              target="_blank" rel="noopener noreferrer" role="listitem" aria-label="Consultar por WhatsApp">
+              <div class="ccard__icon ccard__icon--wa">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true">
+                  <path
+                    d="M20.52 3.48A11.93 11.93 0 0 0 12 0C5.37 0 0 5.37 0 12c0 2.11.55 4.16 1.6 5.97L0 24l6.22-1.57A11.93 11.93 0 0 0 12 24c6.63 0 12-5.37 12-12 0-3.2-1.25-6.21-3.48-8.52zm-8.52 18.4a9.86 9.86 0 0 1-5.03-1.37l-.36-.21-3.69.93.97-3.6-.24-.38A9.86 9.86 0 0 1 2.13 12c0-5.44 4.43-9.87 9.87-9.87 2.64 0 5.12 1.03 6.98 2.89a9.83 9.83 0 0 1 2.89 6.98c0 5.44-4.43 9.88-9.87 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.79-1.67-2.09-.17-.3-.02-.46.13-.6.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.48-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.03 1.01-1.03 2.46s1.05 2.85 1.2 3.05c.15.2 2.07 3.16 5.01 4.43.7.3 1.25.48 1.67.62.7.22 1.34.19 1.84.11.56-.08 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.41-.07-.12-.27-.19-.57-.34z" />
+                </svg>
+              </div>
+              <div class="ccard__text">
+                <strong class="ccard__title">WhatsApp</strong>
+                <span class="ccard__sub">Consulta rápida · respuesta inmediata</span>
+              </div>
+              <svg class="ccard__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.6" aria-hidden="true">
+                <path d="M9 18l6-6-6-6" />
+              </svg>
+            </a>
+            <a class="contact-card" href="tel:+5493413000000" role="listitem" aria-label="Llamar">
+              <div class="ccard__icon ccard__icon--phone">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold-dk)" stroke-width="1.6"
+                  aria-hidden="true">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.28h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.88a16 16 0 0 0 5.67 5.67l1.09-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.03z" />
+                </svg>
+              </div>
+              <div class="ccard__text">
+                <strong class="ccard__title">Teléfono</strong>
+                <span class="ccard__sub">Lunes a viernes · 9 a 18 hs</span>
+              </div>
+              <svg class="ccard__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.6" aria-hidden="true">
+                <path d="M9 18l6-6-6-6" />
+              </svg>
+            </a>
+            <a class="contact-card" href="mailto:info@relojeria.com" role="listitem" aria-label="Email">
+              <div class="ccard__icon ccard__icon--mail">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-blue)"
+                  stroke-width="1.6" aria-hidden="true">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+              </div>
+              <div class="ccard__text">
+                <strong class="ccard__title">Email</strong>
+                <span class="ccard__sub">info@relojeria.com</span>
+              </div>
+              <svg class="ccard__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.6" aria-hidden="true">
+                <path d="M9 18l6-6-6-6" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer__inner">
+      <p class="footer__brand">CITIZEN — Relojería &amp; Joyería</p>
+      <p class="footer__copy">Distribuidores Oficiales &nbsp;·&nbsp; Todos los derechos reservados</p>
+    </div>
+  </footer>
+
+  <!-- ══════════ MODAL ══════════ -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalName"
+    aria-hidden="true">
+    <div class="modal" id="modalBox">
+      <button class="modal__close" id="modalClose" aria-label="Cerrar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+      <div class="modal__img" id="modalImg" aria-hidden="true"></div>
+      <div class="modal__body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="main.js" defer></script>
+</body>
+
+</html>
